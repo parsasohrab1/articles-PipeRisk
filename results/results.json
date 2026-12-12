@@ -1,0 +1,75 @@
+{
+  "product": "piperisk",
+  "trl_claim": "TRL5 \u2014 integrated prototype validated on real PHMSA pipeline incident records (n=7588) in a relevant operational-replay environment (year-ordered streaming risk scoring with latency/drift/failure-case reporting), with leave-one-system-type-out and external validation transferring a Gas Transmission\u2013trained model to Hazardous Liquids and Gas Distribution incidents. Predictors deliberately exclude cost/release/casualty fields that define SIGNIFICANT. Not operator integrity-management deployment.",
+  "primary_dataset": "PHMSA pipeline incidents (all_inc.csv via phmsa_clean / PHMSA)",
+  "n_rows": 7588,
+  "system_counts": {
+    "HL (Hazardous Liquids)": 4751,
+    "GT (Gas Transmission)": 1406,
+    "GD (Gas Distribution)": 1321,
+    "GG (Gas Gathering)": 91,
+    "UNGS (Underground Natural Gas Storage)": 19
+  },
+  "temporal_heldout": {
+    "train_years": "<= 2019",
+    "cal_years": "2020-2021",
+    "test_years": "> 2021",
+    "n": 143,
+    "pos_rate": 0.5874125874125874,
+    "f1": 0.3137254901960784,
+    "roc_auc": 0.7702784503631961,
+    "avg_precision": 0.8184784394131968,
+    "accuracy": 0.5104895104895105,
+    "alert_threshold": 0.7843809762237874,
+    "features": [
+      "IYEAR",
+      "age",
+      "onshore",
+      "cause",
+      "syspart"
+    ],
+    "note": "Predictors exclude cost/release/fatal/injury to avoid label leakage with SIGNIFICANT"
+  },
+  "leave_one_system_out": {
+    "GD (Gas Distribution)": {
+      "n": 1321,
+      "f1": 0.6134817563388992,
+      "roc_auc": 0.501724269784293
+    },
+    "GG (Gas Gathering)": {
+      "n": 91,
+      "f1": 0.8701298701298701,
+      "roc_auc": 0.7574829931972789
+    },
+    "GT (Gas Transmission)": {
+      "n": 1406,
+      "f1": 0.7658898305084746,
+      "roc_auc": 0.6895795751455662
+    },
+    "HL (Hazardous Liquids)": {
+      "n": 4751,
+      "f1": 0.603243670886076,
+      "roc_auc": 0.6790651184551911
+    }
+  },
+  "operational_replay": {
+    "mean_infer_latency_ms": 0.01358461538386707,
+    "alerts": 18,
+    "drift_alert_rate_ratio": 0.5000000043749999,
+    "fatal_significant_in_test": 1,
+    "fatal_significant_missed": 1
+  },
+  "external_validation": {
+    "train": "GT (Gas Transmission)",
+    "HL": {
+      "n": 4751,
+      "f1": 0.6030678714015549,
+      "roc_auc": 0.691070697030953
+    },
+    "GD": {
+      "n": 1321,
+      "f1": 0.5569620253164557,
+      "roc_auc": 0.5377702311931516
+    }
+  }
+}
